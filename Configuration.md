@@ -159,7 +159,7 @@ Required if you are not using `qbittorrent` and want to use the `disk` variable 
 
 The remove expression in [expr-lang](https://expr-lang.org). Needs to return a `[]model.Torrent` value (which is basically an array of filtered torrents).
 
-You can visit https://github.com/swkisdust/torrentremover/wiki/Expr-exmaples to see the example expressions.
+You can visit https://github.com/swkisdust/torrentremover/wiki/Expr-examples to see the example expressions.
 
 Expression environment:
 

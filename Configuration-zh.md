@@ -32,13 +32,13 @@ profiles:
 
 ## 字段
 
-### log (日志)
+### log
 
-#### `disabled` (禁用)
+#### `disabled`
 
 禁用日志记录，默认值：`false`
 
-#### `level` (级别)
+#### `level`
 
 指定日志记录级别。
 
@@ -46,119 +46,119 @@ profiles:
 
 ---
 
-### daemon (守护进程)
+### daemon
 
-#### `disabled` (禁用)
+#### `disabled`
 
 禁用守护进程模式。如果你想使用系统自带的 cron 调度器，请将其设置为 `true`。
 
 默认值 `false`
 
-#### `cron_exp` (Cron 表达式)
+#### `cron_exp`
 
 Cron 表达式。示例：`*/30 * * * *` (每 30 分钟运行一次)
 
 ---
 
-### clients (客户端)
+### clients
 
-#### `type` (类型)
+#### `type`
 
 客户端类型。可用值：`qbittorrent | transmission | deluge`
 
-#### `config` (配置)
+#### `config`
 
-##### `host` (主机)
+##### `host`
 
 你的 BitTorrent 客户端的监听地址。如果你正在使用 Deluge，请输入你的 **守护进程地址** (例如 `127.0.0.1:58846`)。
 
-##### `username`, `password` (用户名，密码)
+##### `username`, `password`
 
 你的 BitTorrent 客户端的登录凭据。
 
-##### `basic_user`, `basic_pass` (Basic 用户，Basic 密码)
+##### `basic_user`, `basic_pass`
 
 你的 BitTorrent 客户端的 Basic Auth 凭据。仅支持 `qbittorrent`。
 
-##### `insecure_tls` (不安全 TLS)
+##### `insecure_tls`
 
 禁用 TLS 完整性检查。仅支持 `qbittorrent`。
 
 ---
 
-### profiles (配置文件)
+### profiles
 
-#### `client` (客户端)
+#### `client`
 
 你希望使用的客户端名称。
 
-#### `reannounce` (重新宣告)
+#### `reannounce`
 
 在删除前重新宣告 torrent。如果设置为 `true`，将覆盖策略设置。
 
 默认值 `false`
 
-#### `delete_files` (删除文件)
+#### `delete_files`
 
 删除与 torrent 相关联的文件。如果设置为 `true`，将覆盖策略设置。
 
 默认值 `false`
 
-#### `delete_delay` (删除延迟)
+#### `delete_delay`
 
 重新宣告和删除之间的时间间隔（单位：秒）。将被策略设置覆盖。
 
 默认值 `5`
 
-#### `strategy` (策略)
+#### `strategy`
 
-##### `name` (名称)
+##### `name`
 
 策略名称。
 
-##### `filter` (过滤器)
+##### `filter`
 
-###### `categories` (分类)
+###### `categories`
 
 Torrent 分类。仅支持 `qbittorrent`。
 
-###### `tags` (标签)
+###### `tags`
 
 Torrent 标签。仅支持 `qbittorrent` 和 `transmission` (需要最新版本)。
 
-###### `trackers` (追踪器)
+###### `trackers`
 
 追踪器主机名。
 
-###### `status` (状态)
+###### `status`
 
 Torrent 状态，可用值请参见 https://github.com/swkisdust/torrentremover/blob/9af42d40ffc2d21bc94f0cced97b0831d865a9b9/model/strategy.go#L65-L105
 
-###### `excluded_categories`, `excluded_tags`, `excluded_trackers`, `excluded_status` (排除分类，排除标签，排除追踪器，排除状态)
+###### `excluded_categories`, `excluded_tags`, `excluded_trackers`, `excluded_status`
 
-对应设置的反向操作，并覆盖它们。
+上列过滤器的排除版本，并且有更高优先级。
 
-##### `reannounce` (重新宣告)
+##### `reannounce`
 
 每策略的 `reannounce` 选项。
 
-##### `delete_files` (删除文件)
+##### `delete_files`
 
 每策略的 `delete_files` 选项。
 
-##### `delete_delay` (删除延迟)
+##### `delete_delay`
 
 每策略的 `delete_delay` 设置。
 
-##### `mount_path` (挂载路径)
+##### `mount_path`
 
 如果你没有使用 `qbittorrent` 并且想在 `remove` 表达式中使用 `disk` 变量，则此项为必填。
 
-##### `remove` (移除)
+##### `remove`
 
 [expr-lang](https://expr-lang.org) 中的移除表达式。需要返回一个 `[]model.Torrent` 值 (本质上是一个经过过滤的 torrent 数组)。
 
-你可以访问 https://github.com/swkisdust/torrentremover/wiki/Expr-exmaples 查看示例表达式。
+你可以访问 https://github.com/swkisdust/torrentremover/wiki/Expr-examples-zh 查看示例表达式。
 
 表达式环境：
 

@@ -1,1 +1,189 @@
-测试配置
+## 示例
+
+```yaml
+log:
+  disabled: false
+  level: info
+daemon:
+  disabled: false
+  cron_exp: "*/30 * * * *"
+clients:
+  qbittorrent:
+    type: qbittorrent
+    config:
+      host: http://127.0.0.1:6881
+      username: admin
+      password: admin
+profiles:
+  - client: qbittorrent
+    strategy:
+      - name: crossseed
+        filter:
+          status:
+            - "uploading"
+          tags: cross-seed
+        reannounce: true
+        delete_delay: 3
+        delete_files: true
+        mount_path: /downloads
+        remove: |
+          filter(torrents, disk < bytes("10G") && .size > 100000000 && .time_elapsed > duration("24h"))
+```
+
+## 字段
+
+### log (日志)
+
+#### `disabled` (禁用)
+
+禁用日志记录，默认值：`false`
+
+#### `level` (级别)
+
+指定日志记录级别。
+
+可用值：`debug | info | warn | error`，默认值 `info`
+
+---
+
+### daemon (守护进程)
+
+#### `disabled` (禁用)
+
+禁用守护进程模式。如果你想使用系统自带的 cron 调度器，请将其设置为 `true`。
+
+默认值 `false`
+
+#### `cron_exp` (Cron 表达式)
+
+Cron 表达式。示例：`*/30 * * * *` (每 30 分钟运行一次)
+
+---
+
+### clients (客户端)
+
+#### `type` (类型)
+
+客户端类型。可用值：`qbittorrent | transmission | deluge`
+
+#### `config` (配置)
+
+##### `host` (主机)
+
+你的 BitTorrent 客户端的监听地址。如果你正在使用 Deluge，请输入你的 **守护进程地址** (例如 `127.0.0.1:58846`)。
+
+##### `username`, `password` (用户名，密码)
+
+你的 BitTorrent 客户端的登录凭据。
+
+##### `basic_user`, `basic_pass` (Basic 用户，Basic 密码)
+
+你的 BitTorrent 客户端的 Basic Auth 凭据。仅支持 `qbittorrent`。
+
+##### `insecure_tls` (不安全 TLS)
+
+禁用 TLS 完整性检查。仅支持 `qbittorrent`。
+
+---
+
+### profiles (配置文件)
+
+#### `client` (客户端)
+
+你希望使用的客户端名称。
+
+#### `reannounce` (重新宣告)
+
+在删除前重新宣告 torrent。如果设置为 `true`，将覆盖策略设置。
+
+默认值 `false`
+
+#### `delete_files` (删除文件)
+
+删除与 torrent 相关联的文件。如果设置为 `true`，将覆盖策略设置。
+
+默认值 `false`
+
+#### `delete_delay` (删除延迟)
+
+重新宣告和删除之间的时间间隔（单位：秒）。将被策略设置覆盖。
+
+默认值 `5`
+
+#### `strategy` (策略)
+
+##### `name` (名称)
+
+策略名称。
+
+##### `filter` (过滤器)
+
+###### `categories` (分类)
+
+Torrent 分类。仅支持 `qbittorrent`。
+
+###### `tags` (标签)
+
+Torrent 标签。仅支持 `qbittorrent` 和 `transmission` (需要最新版本)。
+
+###### `trackers` (追踪器)
+
+追踪器主机名。
+
+###### `status` (状态)
+
+Torrent 状态，可用值请参见 https://github.com/swkisdust/torrentremover/blob/9af42d40ffc2d21bc94f0cced97b0831d865a9b9/model/strategy.go#L65-L105
+
+###### `excluded_categories`, `excluded_tags`, `excluded_trackers`, `excluded_status` (排除分类，排除标签，排除追踪器，排除状态)
+
+对应设置的反向操作，并覆盖它们。
+
+##### `reannounce` (重新宣告)
+
+每策略的 `reannounce` 选项。
+
+##### `delete_files` (删除文件)
+
+每策略的 `delete_files` 选项。
+
+##### `delete_delay` (删除延迟)
+
+每策略的 `delete_delay` 设置。
+
+##### `mount_path` (挂载路径)
+
+如果你没有使用 `qbittorrent` 并且想在 `remove` 表达式中使用 `disk` 变量，则此项为必填。
+
+##### `remove` (移除)
+
+[expr-lang](https://expr-lang.org) 中的移除表达式。需要返回一个 `[]model.Torrent` 值 (本质上是一个经过过滤的 torrent 数组)。
+
+你可以访问 https://github.com/swkisdust/torrentremover/wiki/Expr-exmaples 查看示例表达式。
+
+表达式环境：
+
+- `torrents` 经策略规则过滤后的 `model.Torrent` 数组。
+- `disk` 剩余磁盘空间（字节）。
+- `bytes` 内置函数，用于将常用数据单位解析为字节（例如 `bytes("10MiB")` = `10485760`）。
+
+`model.Torrent` 字段：
+
+- `name` Torrent 名称。
+- `ratio` Torrent 的分享率。
+- `progress` Torrent 进度。
+- `category` Torrent 分类 (仅 `qbittorrent` 支持此字段)
+- `tags` Torrent 标签。(仅 `qbittorrent` 和 `transmission` 支持此字段)
+- `status` Torrent 状态。
+- `size` Torrent 的总文件大小（字节）。
+- `leecher` Torrent 的总下载者数量。
+- `seeder` Torrent 的总做种者数量。
+- `dl_speed` Torrent 的下载速度（Bps）。
+- `up_speed` Torrent 的上传速度（Bps）。
+- `avg_dl_speed` Torrent 的平均下载速度（Bps）。
+- `avg_up_speed` Torrent 的平均上传速度（Bps）。
+- `downloaded` 已下载数据量（字节）。
+- `uploaded` 已上传数据量（字节）。
+- `added_time` Torrent 添加时的时间戳。
+- `last_activity` Torrent 最后活动时间戳（下载、上传等）。
+- `seeding_time` 总做种时长（秒）。
+- `time_elapsed` Torrent 经过时长（秒）。

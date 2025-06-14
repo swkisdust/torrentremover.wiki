@@ -1,4 +1,5 @@
 ## Example
+
 ```yaml
 log:
   disabled: false
@@ -32,6 +33,7 @@ profiles:
 ## Fields
 
 ### log
+
 #### `disabled`
 
 Disable logging, default value: `false`

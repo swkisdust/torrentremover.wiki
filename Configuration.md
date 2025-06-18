@@ -110,12 +110,15 @@ Time gap between reannounce and deletion (in seconds). Will be overridden by str
 
 Default value `5`
 
+#### `mount_path`
+
+Required if you are not using `qbittorrent` and want to use the `disk` variable in the `remove` expression.
+
 #### `strategy`
 
 ##### `name`
 
 Strategy name.
-
 
 ##### `filter`
 
@@ -139,6 +142,14 @@ Torrent status, for available values please see https://github.com/swkisdust/tor
 
 Counterparts of the corresponding settings and override them.
 
+###### `disk`
+
+If the free space (in bytes) on disk is greater than the value of `disk` and the value of `disk` is not `0`, an empty torrent list will be returned, which means skipping the current strategy completely. This filter has the highest priority.
+
+Common data units can be used, for example: `1MiB` `1GB` `1T`
+
+In order to use this filter, you must ensure that `mount_path` is a valid value.
+
 ##### `reannounce`
 
 Per-strategy `reannounce` option.
@@ -153,7 +164,7 @@ Per-strategy `delete_delay` setting.
 
 ##### `mount_path`
 
-Required if you are not using `qbittorrent` and want to use the `disk` variable in the `remove` expression.
+Per-strategy `mount_path` setting.
 
 ##### `remove`
 
@@ -164,7 +175,6 @@ You can visit https://github.com/swkisdust/torrentremover/wiki/Expr-examples to 
 Expression environment:
 
 - `torrents` Array of `model.Torrent` filtered by the strategy rules.
-- `disk` Free disk space in bytes.
 - `bytes` Built-in function to parse common data units to bytes (e.g. `bytes("10MiB")` = `10485760`).
 
 `model.Torrent` fields:

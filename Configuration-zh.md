@@ -108,6 +108,10 @@ Cron 表达式。示例：`*/30 * * * *` (每 30 分钟运行一次)
 
 重新宣告和删除之间的时间间隔（单位：秒）。将被策略设置覆盖。
 
+#### `mount_path`
+
+如果你没有使用 `qbittorrent` 并且想在 `remove` 表达式中使用 `disk` 变量，则此项为必填。
+
 默认值 `5`
 
 #### `strategy`
@@ -138,6 +142,14 @@ Torrent 状态，可用值请参见 https://github.com/swkisdust/torrentremover/
 
 上列过滤器的排除版本，并且有更高优先级。
 
+###### `disk`
+
+当磁盘剩余空间（字节）大于 `disk` 且 `disk` 不为 `0` 时，返回空的种子列表（即跳过该策略）。拥有最高优先级。
+
+可以使用常见数据单位，例如 `1MiB` `1GB` `1T` 等。
+
+需要正确配置 `mount_path` 才能使用该过滤器。
+
 ##### `reannounce`
 
 每策略的 `reannounce` 选项。
@@ -152,7 +164,7 @@ Torrent 状态，可用值请参见 https://github.com/swkisdust/torrentremover/
 
 ##### `mount_path`
 
-如果你没有使用 `qbittorrent` 并且想在 `remove` 表达式中使用 `disk` 变量，则此项为必填。
+每策略的 `mount_path` 设置。
 
 ##### `remove`
 
@@ -163,7 +175,6 @@ Torrent 状态，可用值请参见 https://github.com/swkisdust/torrentremover/
 表达式环境：
 
 - `torrents` 经策略规则过滤后的 `model.Torrent` 数组。
-- `disk` 剩余磁盘空间（字节）。
 - `bytes` 内置函数，用于将常用数据单位解析为字节（例如 `bytes("10MiB")` = `10485760`）。
 
 `model.Torrent` 字段：

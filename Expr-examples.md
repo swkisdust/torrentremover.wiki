@@ -36,14 +36,8 @@ Note:
 
 - You can set the torrent status in the `filter` block to `Stalled` (or any status that has `StatusStalled` flag) to improve the filtering process.
 
-### Delete all torrents if the free space on disk is less than 15 GiB
+## Delete slow torrents (cannot reach 2 MiB/s upload speed)
 
 ```js
-filter(torrents, disk < bytes("15gib"))
+filter(torrents, .up_speed < bytes("2mib"))
 ```
-
-Note:
-
-- `disk` is a global variable and does not start with a dot.
-- You have to correctly configure the [mountpoint](https://github.com/swkisdust/torrentremover/wiki/Configuration#mount_path) of your drive if not using `qbittorrent`.
-- You don't have to use `filter()` to achieve exactly this behavior, but since `filter()` is the most used function in this scenario, and you can combine it with other conditions, I still used `filter()` to demonstrate this feature.

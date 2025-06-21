@@ -1,5 +1,21 @@
 ## Expr examples
 
+**Note:** For users running 32-bit binaries, you must replace comparison operators with `cmp()` or `cmpFloat()` if the number overflows 32-bit ranges.
+
+For example, You have to replace the expression below:
+
+```js
+filter(torrents, .size > 80000000000)
+```
+
+with:
+
+```js
+filter(torrents, cmp(.size, bytes("80G")) == 1)
+```
+
+---
+
 ### Delete all torrents
 
 ```js

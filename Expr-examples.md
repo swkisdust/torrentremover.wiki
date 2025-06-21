@@ -8,7 +8,9 @@ map(torrents, #)
 
 Note:
 
-- You can't directly return `torrents` (whose type is `[]model.Torrent`). That's because `expr-lang`'s built-in array functions, like `filter()` and `map()`, return `[]any`, and you'll often need to use them. Therefore, the program only expects an `[]any` value from the expression.
+- You can't directly return `torrents` (whose type is `[]model.Torrent`). That's because `expr-lang`'s built-in array functions, like `filter()` and `sortBy()`, return `[]any`, and you'll often need to use them. Therefore, the program only expects an `[]any` value from the expression.
+
+---
 
 ### Delete torrents with a 2.0 ratio or higher
 
@@ -20,6 +22,8 @@ Note:
 
 - Use `.field` to access the fields of `torrents`.
 
+---
+
 ### Delete torrents that have been seeded for 10 days or longer
 
 ```js
@@ -30,11 +34,15 @@ Note:
 
 - The maximum unit for `duration()` is hours (`h`). See https://expr-lang.org/docs/language-definition#duration for details.
 
+---
+
 ### Delete torrents that have seeder-leecher ratio greater than 2
 
 ```js
 filter(torrents, .seeder / .leecher > 2)
 ```
+
+---
 
 ### Delete stalled torrents
 
@@ -46,14 +54,42 @@ Note:
 
 - You can set the torrent status in the `filter` block to `Stalled` (or any status that has `StatusStalled` flag) to improve the filtering process.
 
+---
+
 ### Delete slow torrents that cannot reach 2 MiB/s upload speed
 
 ```js
 filter(torrents, .up_speed < bytes("2mib"))
 ```
 
-### Delete the least 2 active torrents
+---
+
+### Delete the least 2 active torrents which have reached 3 days seeding time
 
 ```js
-sortBy(torrents, .last_activity)[:2]
+sortBy(filter(torrents, .seeding_time > duration("72h")), .last_activity)[:2]
+```
+
+or
+
+```js
+filter(torrents, .seeding_time > duration("72h")) | sortBy(.last_activity) | take(2)
+```
+
+Note:
+
+- If the length of the filtered array is less than 2, the array itself will be returned (without errors).
+
+---
+
+### Delete the biggest 2 torrents which have reached a ratio of 1.02
+
+```js
+sortBy(filter(torrents, .ratio > 1.02), .size, "desc")[:2]
+```
+
+or 
+
+```js
+filter(torrents, .ratio > 1.02) | sortBy(.size, "desc") | take(2)
 ```

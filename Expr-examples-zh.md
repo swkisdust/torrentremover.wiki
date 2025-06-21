@@ -8,7 +8,9 @@ map(torrents, #)
 
 注：
 
-- 不能直接返回 `torrents`（类型是 `[]model.Torrent`），因为例如 `filter()` 和 `map()` 等 `expr-lang` 的自带数组方法只返回 `[]any`，而大部分过滤操作都需要用到它们，所以你的表达式必须返回 `[]any` 以被程序正确处理。
+- 不能直接返回 `torrents`（类型是 `[]model.Torrent`），因为例如 `filter()` 和 `sortBy()` 等 `expr-lang` 的自带数组方法只返回 `[]any`，而大部分过滤操作都需要用到它们，所以你的表达式必须返回 `[]any` 以被程序正确处理。
+
+---
 
 ### 删除分享率达到 2.0 或更高的种子
 
@@ -20,6 +22,8 @@ filter(torrents, .ratio >= 2.0)
 
 - 可以使用 `.field` 访问 `torrents` 的字段。
 
+---
+
 ### 删除做种时间达到 10 天或更久的种子
 
 ```js
@@ -28,13 +32,17 @@ filter(torrents, .seeding_time > duration("240h"))
 
 注：
 
-- `duration()` 的最大单位是小时 (`h`)。详见 https://expr-lang.org/docs/language-definition#duration。
+- `duration()` 的最大单位是小时 (`h`)。详见 <https://expr-lang.org/docs/language-definition#duration>。
+
+---
 
 ### 删除做种者与下载者比例大于 2 的种子
 
 ```js
 filter(torrents, .seeder / .leecher > 2)
 ```
+
+---
 
 ### 删除挂起的种子
 
@@ -46,14 +54,42 @@ filter(torrents, .downloaded == 0 && now() - .last_activity > duration("30m"))
 
 - 你可以在 `filter` 设置中将种子状态设置为 Stalled (或任何带有 `StatusStalled` 标志的状态) 以改进过滤过程。
 
+---
+
 ### 删除下载速度无法达到 2 MiB/s 的种子
 
 ```js
 filter(torrents, .up_speed < bytes("2mib"))
 ```
 
-### 删除前 2 个最不活跃的种子
+---
+
+### 删除前 2 个做种时间达到 3 天的最不活跃的种子
 
 ```js
-sortBy(torrents, .last_activity)[:2]
+sortBy(filter(torrents, .seeding_time > duration("72h")), .last_activity)[:2]
+```
+
+或
+
+```js
+filter(torrents, .seeding_time > duration("72h")) | sortBy(.last_activity) | take(2)
+```
+
+注：
+
+- 如果过滤后的数组长度不足 2 则会直接返回过滤后的数组，不会产生错误。
+
+---
+
+### 删除前 2 个占用空间最多并达到 1.02 分享率的种子
+
+```js
+sortBy(filter(torrents, .ratio > 1.02), .size, "desc")[:2]
+```
+
+或
+
+```js
+filter(torrents, .ratio > 1.02) | sortBy(.size, "desc") | take(2)
 ```

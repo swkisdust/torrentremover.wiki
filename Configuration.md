@@ -168,7 +168,7 @@ Per-strategy `mount_path` setting.
 
 ##### `remove`
 
-The remove expression in [expr-lang](https://expr-lang.org). Needs to return a `[]model.Torrent` value (which is basically an array of filtered torrents).
+The remove expression in [expr-lang](https://expr-lang.org). Needs to return a `[]any` with all elements' type as `model.Torrent` (which is basically an array of filtered torrents).
 
 You can visit https://github.com/swkisdust/torrentremover/wiki/Expr-examples to see the example expressions.
 

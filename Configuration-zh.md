@@ -168,7 +168,7 @@ Torrent 状态，可用值请参见 https://github.com/swkisdust/torrentremover/
 
 ##### `remove`
 
-[expr-lang](https://expr-lang.org) 中的移除表达式。需要返回一个 `[]model.Torrent` 值 (本质上是一个经过过滤的 torrent 数组)。
+[expr-lang](https://expr-lang.org) 中的移除表达式。需要返回一个 `[]any` 值，其中所有元素类型都为 `model.Torrent` (本质上是一个经过过滤的 torrent 数组)。
 
 你可以访问 https://github.com/swkisdust/torrentremover/wiki/Expr-examples-zh 查看示例表达式。
 

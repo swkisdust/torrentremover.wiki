@@ -1,5 +1,15 @@
 ## Expr examples
 
+### Delete all torrents
+
+```js
+map(torrents, #)
+```
+
+Note:
+
+- You can't directly return `torrents` (whose type is `[]model.Torrent`). That's because `expr-lang`'s built-in array functions, like `filter()` and `map()`, return `[]any`, and you'll often need to use them. Therefore, the program only expects an `[]any` value from the expression.
+
 ### Delete torrents with a 2.0 ratio or higher
 
 ```js
@@ -36,8 +46,14 @@ Note:
 
 - You can set the torrent status in the `filter` block to `Stalled` (or any status that has `StatusStalled` flag) to improve the filtering process.
 
-## Delete slow torrents (cannot reach 2 MiB/s upload speed)
+### Delete slow torrents that cannot reach 2 MiB/s upload speed
 
 ```js
 filter(torrents, .up_speed < bytes("2mib"))
+```
+
+### Delete the least 2 active torrents
+
+```js
+sortBy(torrents, .last_activity)[:2]
 ```

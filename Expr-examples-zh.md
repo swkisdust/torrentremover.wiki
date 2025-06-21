@@ -1,5 +1,15 @@
 ## Expr 示例
 
+### 删除所有种子
+
+```js
+map(torrents, #)
+```
+
+注：
+
+- 不能直接返回 `torrents`（类型是 `[]model.Torrent`），因为例如 `filter()` 和 `map()` 等 `expr-lang` 的自带数组方法只返回 `[]any`，而大部分过滤操作都需要用到它们，所以你的表达式必须返回 `[]any` 以被程序正确处理。
+
 ### 删除分享率达到 2.0 或更高的种子
 
 ```js
@@ -40,4 +50,10 @@ filter(torrents, .downloaded == 0 && now() - .last_activity > duration("30m"))
 
 ```js
 filter(torrents, .up_speed < bytes("2mib"))
+```
+
+### 删除前 2 个最不活跃的种子
+
+```js
+sortBy(torrents, .last_activity)[:2]
 ```

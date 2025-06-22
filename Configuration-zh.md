@@ -16,18 +16,35 @@ clients:
       password: admin
 profiles:
   - client: qbittorrent
+    reannounce: true
+    delete_files: true
+    delete_delay: 10
+    mount_path: /downloads
     strategy:
+      - name: tl
+        filter:
+          trackers:
+            - tracker.torrentleech.org
+            - tracker.tleechreload.org
+          status: Uploading 
+          excluded_tags: cross-seed
+          disk: 100GiB
+        remove: |
+          filter(torrents, (.seeding_time > duration("192h") && .ratio < 1.03) || (.seeding_time > duration("1h") && .ratio >= 1.03 && .up_speed < bytes("1mib")))
+      - name: remove stalled
+        filter:
+          status: StalledDL
+        remove: |
+          filter(torrents, now() - .last_activity > duration("30m"))
       - name: crossseed
         filter:
           status:
-            - "uploading"
+            - Uploading
+            - Error
           tags: cross-seed
-        reannounce: true
-        delete_delay: 3
-        delete_files: true
-        mount_path: /downloads
+          disk: 100GiB
         remove: |
-          filter(torrents, disk < bytes("10G") && .size > 100000000 && .time_elapsed > duration("24h"))
+          filter(torrents, .downloaded == 0 && .seeding_time > duration("30m") && .up_speed < bytes("512kib"))
 ```
 
 ## 字段

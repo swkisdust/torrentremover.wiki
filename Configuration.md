@@ -14,6 +14,18 @@ clients:
       host: http://127.0.0.1:6881
       username: admin
       password: admin
+      insecure_tls: false
+  transmission:
+    type: transmission
+    config:
+      host: http://127.0.0.1:9091/transmission/rpc/
+  deluge:
+    type: deluge
+    config:
+      host: 127.0.0.1:8112
+      username: localclient
+      password: admin
+      v2: true
 profiles:
   - client: qbittorrent
     reannounce: true
@@ -100,6 +112,10 @@ Basic auth credentials of your BitTorrent client. Only supported by `qbittorrent
 ##### `insecure_tls`
 
 Disable TLS integrity checks. Only supported by `qbittorrent`.
+
+##### `v2`
+
+Use Deluge v2+ client. Only supported by `deluge`.
 
 ---
 

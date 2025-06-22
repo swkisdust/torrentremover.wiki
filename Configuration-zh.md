@@ -14,6 +14,18 @@ clients:
       host: http://127.0.0.1:6881
       username: admin
       password: admin
+      insecure_tls: false
+  transmission:
+    type: transmission
+    config:
+      host: http://127.0.0.1:9091/transmission/rpc/
+  deluge:
+    type: deluge
+    config:
+      host: 127.0.0.1:8112
+      username: localclient
+      password: admin
+      v2: true
 profiles:
   - client: qbittorrent
     reannounce: true
@@ -100,6 +112,10 @@ Cron 表达式。示例：`*/30 * * * *` (每 30 分钟运行一次)
 ##### `insecure_tls`
 
 禁用 TLS 完整性检查。仅支持 `qbittorrent`。
+
+##### `v2`
+
+使用 Deluge V2+ 客户端。仅支持 `deluge`。
 
 ---
 

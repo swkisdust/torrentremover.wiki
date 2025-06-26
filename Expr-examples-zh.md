@@ -109,3 +109,55 @@ sortBy(filter(torrents, .ratio > 1.02), .size, "desc")[:2]
 ```js
 filter(torrents, .ratio > 1.02) | sortBy(.size, "desc") | take(2)
 ```
+
+---
+
+### 其它
+
+#### 黑车
+
+```js
+let rules = [
+  { down: 80, up: 50 },
+  { down: 70, up: 40 },
+  { down: 60, up: 30 },
+  { down: 50, up: 25 },
+  { down: 40, up: 20 },
+  { down: 20, up: 7 },
+  { down: 15, up: 5 },
+  { down: 10, up: 2 },
+  { down: 5, up: 0.5 },
+];
+
+filter(torrents, {
+  let t = #;
+  any(rules, t.dl_speed >= bytes(string(#.down)+"mib") && t.up_speed <= bytes(string(#.up)+"mib"))
+})
+```
+
+#### 基于流行度删种
+
+From https://catcat.blog/docker-vertex-pt.html
+
+```js
+let config = {
+  "minSeedTime": duration("168h"),
+  "ratioThreshold": 3,
+  "ratioDecayPerDay": 0.1,
+  "maxUpSpeed": bytes("1mib"),
+};
+
+filter(torrents, {
+  let t = #; // 当前种子
+
+  let hasMinSeedTime = t.seeding_time >= config.minSeedTime; // 最低做种时间
+  let completed = t.seeding_time.Seconds() > 0; // 种子是否开始过做种（完成下载）
+  let hasLowUpSpeed = t.up_speed < config.maxUpSpeed; // 种子是否达到预设上传速度
+
+  let overtimeDays = max(0, (t.time_elapsed - config.minSeedTime).Hours()) / 24; // 超出最低做种时间的时长
+  let ratioLimit = config.ratioThreshold + overtimeDays * config.ratioDecayPerDay; // 动态分享率上限
+  let hasLowRatio = t.ratio < ratioLimit;
+  
+  hasMinSeedTime && completed && hasLowRatio && hasLowUpSpeed
+})
+```

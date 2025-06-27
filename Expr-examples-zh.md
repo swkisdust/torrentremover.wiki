@@ -98,16 +98,14 @@ filter(torrents, .seeding_time > duration("72h")) | sortBy(.last_activity) | tak
 
 ---
 
-### 删除前 2 个占用空间最多并达到 1.02 分享率的种子
+### 根据剩余磁盘空间删种
 
 ```js
-sortBy(filter(torrents, .ratio > 1.02), .size, "desc")[:2]
-```
-
-或
-
-```js
-filter(torrents, .ratio > 1.02) | sortBy(.size, "desc") | take(2)
+let sft = filter(torrents, .ratio > 1.02) | sortBy(.size, "desc") | take(5); // set a limit of 5
+map(1..len(sft), {
+  let size = sum(sft[:#], .size);
+  size <= disk ? sft[#index] : nil
+}) | filter(# != nil)
 ```
 
 ---

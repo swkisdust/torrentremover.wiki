@@ -98,14 +98,12 @@ Note:
 
 ---
 
-### Delete the biggest 2 torrents which have reached a ratio of 1.02
+### Delete torrents based on the remaining space on disk
 
 ```js
-sortBy(filter(torrents, .ratio > 1.02), .size, "desc")[:2]
-```
-
-or 
-
-```js
-filter(torrents, .ratio > 1.02) | sortBy(.size, "desc") | take(2)
+let sft = filter(torrents, .ratio > 1.02) | sortBy(.size, "desc") | take(5); // set a limit of 5
+map(1..len(sft), {
+  let size = sum(sft[:#], .size);
+  size <= disk ? sft[#index] : nil
+}) | filter(# != nil)
 ```

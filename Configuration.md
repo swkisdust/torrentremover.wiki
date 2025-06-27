@@ -208,6 +208,7 @@ You can visit https://github.com/swkisdust/torrentremover/wiki/Expr-examples to 
 Expression environment:
 
 - `torrents` Array of `model.Torrent` filtered by the strategy rules.
+- `disk` Free space on disk in bytes.
 - `bytes` Built-in function to parse common data units to bytes (e.g. `bytes("10MiB")` = `10485760`).
 - `cmp` `cmpFloat` Built-in compare functions, used to perform three-way comparisons of 64-bit signed integers and floating-point numbers on 32-bit systems.
 

@@ -203,14 +203,14 @@ Torrent 状态，可用值请参见 https://github.com/swkisdust/torrentremover/
 
 [expr-lang](https://expr-lang.org) 中的移除表达式。需要返回一个 `[]any` 值，其中所有元素类型都为 `model.Torrent` (本质上是一个经过过滤的 torrent 数组)。
 
-你可以访问 https://github.com/swkisdust/torrentremover/wiki/Expr-examples-zh 查看示例表达式。
+你可以访问 [Expr examples](https://github.com/swkisdust/torrentremover/wiki/Expr-examples-zh) 查看示例表达式。
 
 表达式环境：
 
 - `torrents` 经策略规则过滤后的 `model.Torrent` 数组。
 - `disk` 磁盘剩余空间（字节）。
 - `bytes` 内置函数，用于将常用数据单位解析为字节（例如 `bytes("10MiB")` = `10485760`）。
-- `cmp` `cmpFloat` 内置比较函数，用于在 32 位系统上三向比较 64 位有符号整数和浮点数。
+- `cmp` 内置比较函数，用于比较 `int64`。当一些条件被满足时会被自动使用。
 
 `model.Torrent` 字段：
 

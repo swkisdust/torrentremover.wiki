@@ -203,14 +203,14 @@ Per-strategy `mount_path` setting.
 
 The remove expression in [expr-lang](https://expr-lang.org). Needs to return a `[]any` with all elements' type as `model.Torrent` (which is basically an array of filtered torrents).
 
-You can visit https://github.com/swkisdust/torrentremover/wiki/Expr-examples to see the example expressions.
+You can visit [Expr examples](https://github.com/swkisdust/torrentremover/wiki/Expr-examples) to see the example expressions.
 
 Expression environment:
 
 - `torrents` Array of `model.Torrent` filtered by the strategy rules.
 - `disk` Free space on disk in bytes.
 - `bytes` Built-in function to parse common data units to bytes (e.g. `bytes("10MiB")` = `10485760`).
-- `cmp` `cmpFloat` Built-in compare functions, used to perform three-way comparisons of 64-bit signed integers and floating-point numbers on 32-bit systems.
+- `cmp` Built-in compare function to compare `int64` values. This is mainly used on 32-bit systems, and it will be automatically used when specific conditions are met. View [Expr examples](https://github.com/swkisdust/torrentremover/wiki/Expr-examples) for details.
 
 `model.Torrent` fields:
 

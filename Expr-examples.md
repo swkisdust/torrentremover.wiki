@@ -1,8 +1,8 @@
 ## Expr examples
 
-**Note:** For users running 32-bit binaries, you must replace comparison operators with `cmp()` or `cmpFloat()` if the number overflows 32-bit ranges.
+**Note:** For users running 32-bit binaries, integer literals that overflows 32-bit range cannot be used. This is because `expr-lang` stores integer literals in `int`.
 
-For example, You have to replace the expression below:
+To fix it, You have to replace the expression below:
 
 ```js
 filter(torrents, .size > 80000000000)
@@ -11,7 +11,13 @@ filter(torrents, .size > 80000000000)
 with:
 
 ```js
-filter(torrents, cmp(.size, bytes("80G")) == 1)
+filter(torrents, .size > bytes("80G"))
+```
+
+or using `cmp` function manually:
+
+```js
+filter(torrents, cmp(size, bytes("80G")) == 1)
 ```
 
 ---

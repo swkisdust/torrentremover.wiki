@@ -1,6 +1,6 @@
 ## Expr 示例
 
-**注：** 如果你运行的是本程序的 32 位版本，并且需要处理超出 32 位范围的数字，那么你需要将所有比较符号都替换为内置的 `cmp()` `cmpFloat()` 函数。
+**注：** 如果你运行的是本程序的 32 位版本，那么你需要把 64 位整数的字面量修改成对应的表达式。这是因为 `expr-lang` 使用 `int` 类型来存储所有的整数字面量。
 
 例如，你需要将以下表达式替换：
 
@@ -11,7 +11,13 @@ filter(torrents, .size > 80000000000)
 为：
 
 ```js
-filter(torrents, cmp(.size, bytes("80G")) == 1)
+filter(torrents, .size > bytes("80G"))
+```
+
+或者手动使用 `cmp` 函数：
+
+```js
+filter(torrents, cmp(size, bytes("80G")) == 1)
 ```
 
 ---

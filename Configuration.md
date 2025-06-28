@@ -41,12 +41,12 @@ profiles:
           status: Uploading 
           excluded_tags: cross-seed
           disk: 100GiB
-        remove: |
+        expr: |
           filter(torrents, (.seeding_time > duration("192h") && .ratio < 1.03) || (.seeding_time > duration("1h") && .ratio >= 1.03 && .up_speed < bytes("1mib")))
       - name: remove stalled
         filter:
           status: StalledDL
-        remove: |
+        expr: |
           filter(torrents, now() - .last_activity > duration("30m"))
       - name: crossseed
         filter:
@@ -55,7 +55,7 @@ profiles:
             - Error
           tags: cross-seed
           disk: 100GiB
-        remove: |
+        expr: |
           filter(torrents, .downloaded == 0 && .seeding_time > duration("30m") && .up_speed < bytes("512kib"))
 ```
 
@@ -199,9 +199,9 @@ Per-strategy `delete_delay` setting.
 
 Per-strategy `mount_path` setting.
 
-##### `remove`
+##### `expr`
 
-The remove expression in [expr-lang](https://expr-lang.org). Needs to return a `[]any` with all elements' type as `model.Torrent` (which is basically an array of filtered torrents).
+The strategy expression in [expr-lang](https://expr-lang.org). Needs to return a `[]any` with all elements' type as `model.Torrent` (which is basically an array of filtered torrents).
 
 You can visit [Expr examples](https://github.com/swkisdust/torrentremover/wiki/Expr-examples) to see the example expressions.
 
@@ -209,6 +209,9 @@ Expression environment:
 
 - `torrents` Array of `model.Torrent` filtered by the strategy rules.
 - `disk` Free space on disk in bytes.
+- `stats` Current session status of the selected client. Available fields:
+  - `total_dl_speed`: Total download speed.
+  - `total_up_speed`: Total upload speed.
 - `bytes` Built-in function to parse common data units to bytes (e.g. `bytes("10MiB")` = `10485760`).
 - `cmp` Built-in compare function to compare `int64` values. This is mainly used on 32-bit systems, and it will be automatically used when specific conditions are met. View [Expr examples](https://github.com/swkisdust/torrentremover/wiki/Expr-examples) for details.
 

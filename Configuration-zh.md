@@ -41,12 +41,12 @@ profiles:
           status: Uploading 
           excluded_tags: cross-seed
           disk: 100GiB
-        remove: |
+        expr: |
           filter(torrents, (.seeding_time > duration("192h") && .ratio < 1.03) || (.seeding_time > duration("1h") && .ratio >= 1.03 && .up_speed < bytes("1mib")))
       - name: remove stalled
         filter:
           status: StalledDL
-        remove: |
+        expr: |
           filter(torrents, now() - .last_activity > duration("30m"))
       - name: crossseed
         filter:
@@ -55,7 +55,7 @@ profiles:
             - Error
           tags: cross-seed
           disk: 100GiB
-        remove: |
+        expr: |
           filter(torrents, .downloaded == 0 && .seeding_time > duration("30m") && .up_speed < bytes("512kib"))
 ```
 
@@ -201,7 +201,7 @@ Torrent 状态，可用值请参见 https://github.com/swkisdust/torrentremover/
 
 ##### `remove`
 
-[expr-lang](https://expr-lang.org) 中的移除表达式。需要返回一个 `[]any` 值，其中所有元素类型都为 `model.Torrent` (本质上是一个经过过滤的 torrent 数组)。
+当前策略的 [expr-lang](https://expr-lang.org) 表达式。需要返回一个 `[]any` 值，其中所有元素类型都为 `model.Torrent` (本质上是一个经过过滤的 torrent 数组)。
 
 你可以访问 [Expr examples](https://github.com/swkisdust/torrentremover/wiki/Expr-examples-zh) 查看示例表达式。
 
@@ -209,6 +209,9 @@ Torrent 状态，可用值请参见 https://github.com/swkisdust/torrentremover/
 
 - `torrents` 经策略规则过滤后的 `model.Torrent` 数组。
 - `disk` 磁盘剩余空间（字节）。
+- `stats` 选中客户端的会话数据。可用以下字段：
+  - `total_dl_speed`: 总下载速度。
+  - `total_up_speed`: 总上传速度。
 - `bytes` 内置函数，用于将常用数据单位解析为字节（例如 `bytes("10MiB")` = `10485760`）。
 - `cmp` 内置比较函数，用于比较 `int64`。当一些条件被满足时会被自动使用。
 

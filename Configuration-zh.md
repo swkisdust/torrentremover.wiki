@@ -6,7 +6,7 @@ log:
   level: info
 daemon:
   disabled: false
-  cron_exp: "*/30 * * * *"
+  cron_exp: "0 */30 * * * *"
 clients:
   qbittorrent:
     type: qbittorrent
@@ -85,7 +85,7 @@ profiles:
 
 #### `cron_exp`
 
-Cron 表达式。示例：`*/30 * * * *` (每 30 分钟运行一次)
+Cron 表达式。示例：`0 */30 * * * *` (每 30 分钟运行一次)
 
 ---
 

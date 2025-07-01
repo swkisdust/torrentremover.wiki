@@ -6,7 +6,7 @@ log:
   level: info
 daemon:
   disabled: false
-  cron_exp: "*/30 * * * *"
+  cron_exp: "0 */30 * * * *"
 clients:
   qbittorrent:
     type: qbittorrent
@@ -85,7 +85,7 @@ Default value `false`
 
 #### `cron_exp`
 
-Cron expression. Example: `*/30 * * * *` (run every 30 minutes)
+Cron expression. Example: `0 */30 * * * *` (run every 30 minutes)
 
 ---
 

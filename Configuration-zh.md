@@ -38,7 +38,7 @@ profiles:
           trackers:
             - tracker.torrentleech.org
             - tracker.tleechreload.org
-          status: Uploading 
+          status: Uploading
           excluded_tags: cross-seed
           disk: 100GiB
         expr: |
@@ -57,6 +57,14 @@ profiles:
           disk: 100GiB
         expr: |
           filter(torrents, .downloaded == 0 && .seeding_time > duration("30m") && .up_speed < bytes("512kib"))
+      - name: limit cross-seed up speed
+        action: throttle
+        limit: 20MiB
+        filter:
+          status: Uploading
+          tags: cross-seed
+        expr: |
+          filter(torrents, .up_speed >= bytes("25mib"))
 ```
 
 ## 字段
@@ -153,6 +161,18 @@ Cron 表达式。示例：`0 */30 * * * *` (每 30 分钟运行一次)
 
 策略名称。
 
+##### `action`
+
+策略行为。可选值有 `throttle`，`resume`，`pause` 以及 `remove`。
+
+默认值 `remove`
+
+##### `limit`
+
+如 `action` 设为 `throttle` 后需要设置的上传或下载速度。
+
+可以使用常见数据单位，例如 `1MiB` `1GB` `1T` 等。
+
 ##### `filter`
 
 ###### `categories`
@@ -209,6 +229,7 @@ Torrent 状态，可用值请参见 https://github.com/swkisdust/torrentremover/
 
 - `torrents` 经策略规则过滤后的 `model.Torrent` 数组。
 - `disk` 磁盘剩余空间（字节）。
+- `want_space` `strategy.filter.disk` 的值。
 - `stats` 选中客户端的会话数据。可用以下字段：
   - `total_dl_speed`: 总下载速度。
   - `total_up_speed`: 总上传速度。

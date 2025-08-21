@@ -107,9 +107,14 @@ Note:
 ### Delete torrents based on the remaining space on disk
 
 ```js
+let min_freed_space = want_space - disk;
 let sft = filter(torrents, .ratio > 1.02) | sortBy(.size, "desc") | take(5); // set a limit of 5
 map(1..len(sft), {
   let size = sum(sft[:#], .size);
-  size <= disk ? sft[#index] : nil
+  size <= min_freed_space ? sft[#index] : nil
 }) | filter(# != nil)
 ```
+
+Note:
+
+- It is recommended to use this expression in conjunction with `strategy.filter.disk` to prevent the value of `min_freed_space` from being less than `0`, as this would render the expression meaningless.

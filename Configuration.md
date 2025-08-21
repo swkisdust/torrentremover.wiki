@@ -38,7 +38,7 @@ profiles:
           trackers:
             - tracker.torrentleech.org
             - tracker.tleechreload.org
-          status: Uploading 
+          status: Uploading
           excluded_tags: cross-seed
           disk: 100GiB
         expr: |
@@ -57,6 +57,14 @@ profiles:
           disk: 100GiB
         expr: |
           filter(torrents, .downloaded == 0 && .seeding_time > duration("30m") && .up_speed < bytes("512kib"))
+      - name: limit cross-seed up speed
+        action: throttle
+        limit: 20MiB
+        filter:
+          status: Uploading
+          tags: cross-seed
+        expr: |
+          filter(torrents, .up_speed >= bytes("25mib"))
 ```
 
 ## Fields
@@ -153,6 +161,18 @@ Required if you are not using `qbittorrent` and want to use the `disk` variable 
 
 Strategy name.
 
+##### `action`
+
+Strategy action. Available values are `throttle`, `resume`, `pause`, and `remove`.
+
+Default value `remove`
+
+##### `limit`
+
+Upload / Download speed to set if `action` was set to `throttle`.
+
+Common data units can be used, for example: `1MiB` `1GB` `1T`.
+
 ##### `filter`
 
 ###### `categories`
@@ -179,7 +199,7 @@ Counterparts of the corresponding settings and override them.
 
 If the free space (in bytes) on disk is greater than the value of `disk` and the value of `disk` is not `0`, an empty torrent list will be returned, which means skipping the current strategy completely. This filter has the highest priority.
 
-Common data units can be used, for example: `1MiB` `1GB` `1T`
+Common data units can be used, for example: `1MiB` `1GB` `1T`.
 
 In order to use this filter, you must ensure that `mount_path` is a valid value.
 
@@ -209,6 +229,7 @@ Expression environment:
 
 - `torrents` Array of `model.Torrent` filtered by the strategy rules.
 - `disk` Free space on disk in bytes.
+- `want_space` Value of `strategy.filter.disk`.
 - `stats` Current session status of the selected client. Available fields:
   - `total_dl_speed`: Total download speed.
   - `total_up_speed`: Total upload speed.

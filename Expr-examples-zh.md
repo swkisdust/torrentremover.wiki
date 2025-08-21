@@ -107,12 +107,17 @@ filter(torrents, .seeding_time > duration("72h")) | sortBy(.last_activity) | tak
 ### 根据剩余磁盘空间删种
 
 ```js
+let min_freed_space = want_space - disk;
 let sft = filter(torrents, .ratio > 1.02) | sortBy(.size, "desc") | take(5); // set a limit of 5
 map(1..len(sft), {
   let size = sum(sft[:#], .size);
-  size <= disk ? sft[#index] : nil
+  size <= min_freed_space ? sft[#index] : nil
 }) | filter(# != nil)
 ```
+
+注：
+
+- 建议将此规则与 `strategy.filter.disk` 配合使用，以免出现 `min_freed_space` 小于 `0` 的情况（将使该规则没有实际意义）。
 
 ---
 

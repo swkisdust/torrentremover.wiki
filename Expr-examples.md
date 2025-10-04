@@ -17,7 +17,7 @@ filter(torrents, .size > bytes("80G"))
 or using `cmp` function manually:
 
 ```js
-filter(torrents, cmp(size, bytes("80G")) == 1)
+filter(torrents, cmp(size, bytes("80G")) == 1);
 ```
 
 ---
@@ -118,3 +118,10 @@ map(1..len(sft), {
 Note:
 
 - It is recommended to use this expression in conjunction with `strategy.filter.disk` to prevent the value of `min_freed_space` from being less than `0`, as this would render the expression meaningless.
+
+#### Delete torrents based on tracker error responses
+
+```js
+let status = ["trumped", "deleted", "dupe"];
+filter(torrents, any(.trackers, { let m = .message; any(status, { m contains # }) }))
+```

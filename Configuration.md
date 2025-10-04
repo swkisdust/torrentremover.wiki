@@ -185,7 +185,7 @@ Torrent tags / labels. Only supported by `qbittorrent` and `transmission` (requi
 
 ###### `trackers`
 
-Tracker hostnames.
+Tracker hosts.
 
 ###### `status`
 
@@ -257,3 +257,7 @@ Expression environment:
 - `last_activity` Timestamp of the torrent's last activity (download, upload etc.).
 - `seeding_time` Duration of the total seeding time in seconds.
 - `time_elapsed` Torrent elapsed time in seconds.
+- `trackers` Array of torrent trackers. Contains the following fields:
+  - `url` Tracker announce URL.
+  - `status` Tracker status code. (Not available in `deluge`)
+  - `message` Response message of the last tracker announce.

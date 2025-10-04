@@ -257,3 +257,7 @@ Torrent 状态，可用值请参见 https://github.com/swkisdust/torrentremover/
 - `last_activity` Torrent 最后活动时间戳（下载、上传等）。
 - `seeding_time` 总做种时长（秒）。
 - `time_elapsed` Torrent 经过时长（秒）。
+- `trackers` 种子 Tracker 数组。包含以下字段：
+  - `url` Tracker 的 announce URL。
+  - `status` Tracker 状态码。（`deluge` 不含该字段）
+  - `message` 上一次 Tracker announce 的响应消息。

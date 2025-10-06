@@ -34,7 +34,7 @@ profiles:
     mount_path: /downloads
     strategy:
       - name: tl
-        filter:
+        filters:
           trackers:
             - tracker.torrentleech.org
             - tracker.tleechreload.org
@@ -44,12 +44,12 @@ profiles:
         expr: |
           filter(torrents, (.seeding_time > duration("192h") && .ratio < 1.03) || (.seeding_time > duration("1h") && .ratio >= 1.03 && .up_speed < bytes("1mib")))
       - name: remove stalled
-        filter:
+        filters:
           status: StalledDL
         expr: |
           filter(torrents, now() - .last_activity > duration("30m"))
       - name: crossseed
-        filter:
+        filters:
           status:
             - Uploading
             - Error
@@ -60,7 +60,7 @@ profiles:
       - name: limit cross-seed up speed
         action: throttle
         limit: 20MiB
-        filter:
+        filters:
           status: Uploading
           tags: cross-seed
         expr: |
@@ -173,7 +173,7 @@ Cron 表达式。示例：`0 */30 * * * *` (每 30 分钟运行一次)
 
 可以使用常见数据单位，例如 `1MiB` `1GB` `1T` 等。
 
-##### `filter`
+##### `filters`
 
 ###### `categories`
 
@@ -193,7 +193,7 @@ Torrent 状态，可用值请参见 https://github.com/swkisdust/torrentremover/
 
 ###### `excluded_categories`, `excluded_tags`, `excluded_trackers`, `excluded_status`
 
-上列过滤器的排除版本，并且有更高优先级。
+上列过滤器的排除版本。
 
 ###### `disk`
 
@@ -229,7 +229,7 @@ Torrent 状态，可用值请参见 https://github.com/swkisdust/torrentremover/
 
 - `torrents` 经策略规则过滤后的 `model.Torrent` 数组。
 - `disk` 磁盘剩余空间（字节）。
-- `want_space` `strategy.filter.disk` 的值。
+- `want_space` `strategy.filters.disk` 的值。
 - `stats` 选中客户端的会话数据。可用以下字段：
   - `total_dl_speed`: 总下载速度。
   - `total_up_speed`: 总上传速度。

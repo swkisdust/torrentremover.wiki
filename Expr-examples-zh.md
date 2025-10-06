@@ -25,13 +25,8 @@ filter(torrents, cmp(size, bytes("80G")) == 1)
 ### 删除所有种子
 
 ```js
-map(torrents, #)
+torrents
 ```
-
-注：
-
-- 不能直接返回 `torrents`（类型是 `[]model.Torrent`），因为例如 `filter()` 和 `sortBy()` 等 `expr-lang` 的自带数组方法只返回 `[]any`，而大部分过滤操作都需要用到它们，所以你的表达式必须返回 `[]any` 以被程序正确处理。
-
 ---
 
 ### 删除分享率达到 2.0 或更高的种子

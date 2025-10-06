@@ -25,12 +25,8 @@ filter(torrents, cmp(size, bytes("80G")) == 1);
 ### Delete all torrents
 
 ```js
-map(torrents, #)
+torrents
 ```
-
-Note:
-
-- You can't directly return `torrents` (whose type is `[]model.Torrent`). That's because `expr-lang`'s built-in array functions, like `filter()` and `sortBy()`, return `[]any`, and you'll often need to use them. Therefore, the program only expects an `[]any` value from the expression.
 
 ---
 

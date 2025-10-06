@@ -34,7 +34,7 @@ profiles:
     mount_path: /downloads
     strategy:
       - name: tl
-        filter:
+        filters:
           trackers:
             - tracker.torrentleech.org
             - tracker.tleechreload.org
@@ -44,12 +44,12 @@ profiles:
         expr: |
           filter(torrents, (.seeding_time > duration("192h") && .ratio < 1.03) || (.seeding_time > duration("1h") && .ratio >= 1.03 && .up_speed < bytes("1mib")))
       - name: remove stalled
-        filter:
+        filters:
           status: StalledDL
         expr: |
           filter(torrents, now() - .last_activity > duration("30m"))
       - name: crossseed
-        filter:
+        filters:
           status:
             - Uploading
             - Error
@@ -60,7 +60,7 @@ profiles:
       - name: limit cross-seed up speed
         action: throttle
         limit: 20MiB
-        filter:
+        filters:
           status: Uploading
           tags: cross-seed
         expr: |
@@ -173,7 +173,7 @@ Upload / Download speed to set if `action` was set to `throttle`.
 
 Common data units can be used, for example: `1MiB` `1GB` `1T`.
 
-##### `filter`
+##### `filters`
 
 ###### `categories`
 
@@ -193,7 +193,7 @@ Torrent status, for available values please see https://github.com/swkisdust/tor
 
 ###### `excluded_categories`, `excluded_tags`, `excluded_trackers`, `excluded_status`
 
-Counterparts of the corresponding settings and override them.
+Counterparts of the corresponding settings.
 
 ###### `disk`
 
@@ -229,7 +229,7 @@ Expression environment:
 
 - `torrents` Array of `model.Torrent` filtered by the strategy rules.
 - `disk` Free space on disk in bytes.
-- `want_space` Value of `strategy.filter.disk`.
+- `want_space` Value of `strategy.filters.disk`.
 - `stats` Current session status of the selected client. Available fields:
   - `total_dl_speed`: Total download speed.
   - `total_up_speed`: Total upload speed.

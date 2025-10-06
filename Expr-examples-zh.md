@@ -112,7 +112,7 @@ map(1..len(sft), {
 
 注：
 
-- 建议将此规则与 `strategy.filter.disk` 配合使用，以免出现 `min_freed_space` 小于 `0` 的情况（将使该规则没有实际意义）。
+- 建议将此规则与 `strategy.filters.disk` 配合使用，以免出现 `min_freed_space` 小于 `0` 的情况（将使该规则没有实际意义）。
 
 ---
 

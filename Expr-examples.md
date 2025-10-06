@@ -113,7 +113,7 @@ map(1..len(sft), {
 
 Note:
 
-- It is recommended to use this expression in conjunction with `strategy.filter.disk` to prevent the value of `min_freed_space` from being less than `0`, as this would render the expression meaningless.
+- It is recommended to use this expression in conjunction with `strategy.filters.disk` to prevent the value of `min_freed_space` from being less than `0`, as this would render the expression meaningless.
 
 ---
 

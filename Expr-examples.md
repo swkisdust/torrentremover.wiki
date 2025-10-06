@@ -119,7 +119,9 @@ Note:
 
 - It is recommended to use this expression in conjunction with `strategy.filter.disk` to prevent the value of `min_freed_space` from being less than `0`, as this would render the expression meaningless.
 
-#### Delete torrents based on tracker error responses
+---
+
+### Delete torrents based on tracker error responses
 
 ```js
 let status = ["trumped", "deleted", "dupe"];

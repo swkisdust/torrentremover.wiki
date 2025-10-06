@@ -121,6 +121,15 @@ map(1..len(sft), {
 
 ---
 
+### 基于 Tracker 错误信息删种
+
+```js
+let status = ["trumped", "deleted", "dupe"];
+filter(torrents, any(.trackers, { let m = .message; any(status, { m contains # }) }))
+```
+
+---
+
 ### 其它
 
 #### 黑车
@@ -169,11 +178,4 @@ filter(torrents, {
   
   hasMinSeedTime && completed && hasLowRatio && hasLowUpSpeed
 })
-```
-
-#### 基于 Tracker 错误信息删种
-
-```js
-let status = ["trumped", "deleted", "dupe"];
-filter(torrents, any(.trackers, { let m = .message; any(status, { m contains # }) }))
 ```

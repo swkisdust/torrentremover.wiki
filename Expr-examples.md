@@ -117,6 +117,8 @@ Note:
 
 - It is recommended to use this expression in conjunction with `strategy.filters.disk` to prevent the value of `min_freed_space` from being less than `0`, as this would render the expression meaningless.
 
+- This example chooses the largest torrents to delete. If you care about bonus points, you may adjust the sort order and the amount of candidates based on your tracker's bonus calculation formula.
+
 ---
 
 ### Delete torrents based on tracker error responses

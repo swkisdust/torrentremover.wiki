@@ -104,17 +104,18 @@ filter(torrents, .seeding_time > duration("72h")) | sortBy(.last_activity) | tak
 ```js
 let min_freed_space = want_space - disk;
 
-let sft = filter(torrents, .ratio > 1.02) | sortBy(.size, "desc") | take(5); // set a limit of 5
+let sft = filter(torrents, .ratio > 1.02) | sortBy(.size, "desc") | take(5); // 取出 5 个种子
 let i = findIndex(1..len(sft), {
   sum(sft[:#], .size) > min_freed_space
 });
 
-min_freed_space <= 0 ? [] : sft[:i+1] // min_freed_space shouldn't be less than 0 if configured correctly
+min_freed_space <= 0 ? [] : sft[:i+1] // 如果正确配置, min_freed_space 不会小于 0
 ```
 
 注：
 
 - 建议将此规则与 `strategy.filters.disk` 配合使用，以免出现 `min_freed_space` 小于 `0` 的情况（将使该规则没有实际意义）。
+- 此示例选择体积最大的种子进行删除。如果你关心魔力值，可以根据你所在站点的魔力计算公式调整排序方式与取出种子数量。
 
 ---
 

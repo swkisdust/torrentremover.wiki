@@ -105,10 +105,9 @@ filter(torrents, .seeding_time > duration("72h")) | sortBy(.last_activity) | tak
 let min_freed_space = want_space - disk;
 
 let sft = filter(torrents, .ratio > 1.02) | sortBy(.size, "desc") | take(5); // set a limit of 5
-let i = map(1..len(sft), {
-  let size = sum(sft[:#], .size);
-  size <= min_freed_space ? sft[#index] : nil
-}) | filter(# != nil) | len(); // simulate the "break" statement
+let i = findIndex(1..len(sft), {
+  sum(sft[:#], .size) > min_freed_space
+});
 
 min_freed_space <= 0 ? [] : sft[:i+1] // min_freed_space shouldn't be less than 0 if configured correctly
 ```
